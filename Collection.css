@@ -1,0 +1,629 @@
+* {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Arial', sans-serif;
+    }
+
+body {
+      background-color: #ffffff;
+      color: #000000;
+    }
+
+    
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 10%;
+      background: #fff;
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .navbar a {
+      font-size: 1rem;
+      color: black;
+      margin-left: 2rem;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+
+    /* SECTION WRAPPER */
+    .flower-section {
+      display: flex;
+      flex-direction: row;
+      width: 100%;
+      min-height: 50vh;
+    }
+
+    .flower-left {
+      flex: 1;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 20px;
+      background-color: #f5f5f5;
+    }
+
+    .image-wrapper {
+      width: 100%;
+      object-fit:contain;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+      border-radius: 8px;
+    }
+
+    .image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .flower-right {
+      flex: 1;
+      background-color: #f5f5f5;
+      padding: 60px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .flower-right h1 {
+      font-size: 48px;
+      font-weight: bold;
+      margin-bottom: 20px;
+    }
+
+    .flower-right p {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .flower-right a {
+      color: #000;
+      text-decoration: underline;
+    }
+
+    .flower-right button {
+      padding: 12px 25px;
+      font-size: 14px;
+      background: transparent;
+      border: 1px solid #000;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      width: fit-content;
+    }
+
+    .flower-right button:hover {
+      background: #000;
+      color: #fff;
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      .flower-section {
+        flex-direction: column;
+      }
+
+      .flower-left,
+      .flower-right {
+        width: 100%;
+        padding: 30px;
+      }
+
+      .flower-right h1 {
+        font-size: 36px;
+      }
+    }
+
+    .flowers-section {
+      text-align: center;
+      padding: 60px 20px;
+      background-color: #eaeaea;
+    }
+
+    .flowers-section h2 {
+      font-size: 42px;
+      font-weight: bold;
+      margin-bottom: 40px;
+    }
+
+    .slider-container {
+      position: relative;
+      overflow: hidden;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .slider-track {
+      display: flex;
+      transition: transform 0.5s ease;
+    }
+
+    .slide {
+      flex: 0 0 50%;
+      box-sizing: border-box;
+      padding: 0 20px;
+    }
+
+    .flower-card {
+      background-color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    }
+
+    .flower-card img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .flower-card-content {
+      padding: 20px;
+    }
+
+    .flower-card-content h3 {
+      font-size: 24px;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .flower-card-content p {
+      font-size: 15px;
+      line-height: 1.6;
+      color: #333;
+    }
+
+    .nav-buttons {
+      margin-top: 30px;
+    }
+
+    .nav-buttons button {
+      padding: 10px 20px;
+      margin: 0 10px;
+      font-size: 16px;
+      cursor: pointer;
+      background-color: #000;
+      color: #fff;
+      border: none;
+      border-radius: 4px;
+      transition: background 0.3s ease;
+    }
+
+    .nav-buttons button:hover {
+      background-color: #444;
+    }
+
+    @media (max-width: 768px) {
+      .slide {
+        flex: 0 0 100%;
+      }
+
+      .flowers-section h2 {
+        font-size: 32px;
+      }
+
+      .flower-card-content h3 {
+        font-size: 20px;
+      }
+    }
+
+
+    /* Flower Collection Header Section */
+.flower-collection {
+    text-align: center;
+    padding: 40px 20px;
+    background-color: #fff;
+}
+
+.flower-collection h3 {
+    font-size: 2em;
+    margin-bottom: 10px;
+    color: black;
+}
+
+.flower-collection p {
+    font-size: 1em;
+    max-width: 600px;
+    margin: 0 auto;
+    color: #666;
+}
+
+/* Cards Container */
+.Collectins {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 20px;
+    background-color: #f0f0f0;
+    gap: 20px;
+}
+
+/* Individual Card Styling */
+.card {
+    background-color: #fff;
+    border-radius: 8px;
+    overflow: hidden;
+    width: 250px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+.card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.card-text {
+    padding: 10px;
+    font-size: 1.1em;
+    color: #333;
+    background-color: #fafafa;
+    border-top: 1px solid #eee;
+}
+
+ @media (min-width: 768px) {
+      .Collectins {
+    padding: 80px;
+    gap: 40px;
+}
+    }
+
+    
+/* Layout */
+.flower-delivery {
+    display: flex;
+    flex-wrap: wrap;
+    height: 40vh;
+}
+
+/* Left Section */
+.left-section {
+    background-color: #000;
+    color: white;
+    flex: 1;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.left-section h1 {
+    font-size: 3rem;
+    margin-bottom: 20px;
+}
+
+.left-section p {
+    margin-bottom: 15px;
+    line-height: 1.6;
+}
+
+.left-section .credit a {
+    color: #ccc;
+    text-decoration: underline;
+}
+
+.left-section button {
+    margin-top: 20px;
+    padding: 10px 10px;
+    border: 1px solid white;
+    background: transparent;
+    color: white;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.3s;
+}
+
+.left-section button:hover {
+    background-color: white;
+    color: #000;
+}
+
+/* Right Section */
+.right-section {
+    background: url('leaf00.jpg') no-repeat center center/cover;
+    flex: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 40px;
+}
+
+/* Product Card */
+.product-card {
+    background-color: #fff;
+    border-radius: 8px;
+    max-width: 300px;
+    text-align: center;
+    padding: 20px;
+    position: relative;
+    box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+}
+
+.product-card img {
+    width: 100%;
+    height: auto;
+    margin-bottom: 15px;
+    border-radius: 5px;
+}
+
+.product-info h2 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.old-price {
+    text-decoration: line-through;
+    color: gray;
+    margin-right: 10px;
+}
+
+.new-price {
+    color: black;
+    font-weight: bold;
+}
+
+/* Arrows */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    background-color: rgba(255,255,255,0.8);
+    border: none;
+    font-size: 1.5rem;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 50%;
+}
+
+.arrow.left {
+    left: -30px;
+}
+
+.arrow.right {
+    right: -30px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+    .flower-delivery {
+        flex-direction: column;
+    }
+
+    .right-section, .left-section {
+        flex: 1 1 100%;
+        padding: 30px;
+        height: auto;
+    }
+
+    .arrow {
+        display: none;
+    }
+}
+
+.contact-section {
+  background-color: #f9f9f9;
+  padding: 60px 20px;
+  margin-top: 300px;
+}
+
+.contact {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-around;
+  gap: 30px;
+}
+
+.contact-location {
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+  max-width: 400px;
+  width: 100%;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+.location-title {
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+  color: #333;
+}
+
+.address p,
+.contact-phone p {
+  margin: 5px 0;
+  color: #555;
+}
+
+.contact-phone a {
+  color: rgb(184, 121, 3);
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.contact {
+    display: flex;
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    padding: 40px 20px;
+    background-color: #f9f9f9;
+    gap: 20px;
+}
+
+.contact > div {
+    flex: 1 1 300px;
+    max-width: 500px;
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0px 0px 10px rgba(0, 0, 0, 0.05);
+}
+
+h3.new-york {
+    margin-bottom: 10px;
+    font-size: 1.5rem;
+    color: #333;
+}
+
+.third_street p,
+.phone p {
+    margin: 5px 0;
+    font-size: 1rem;
+    color: #555;
+}
+
+.phone a {
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.bottom {
+    background-color: #222;
+    color: #fff;
+    text-align: center;
+    padding: 30px 20px;
+}
+
+.bottom-text,
+.bottom .this {
+    margin: 10px 0;
+}
+
+.bottom .this a {
+    color: rgb(250, 204, 79);
+    text-decoration: none;
+}
+
+/* Responsive styling */
+@media screen and (max-width: 768px) {
+    .contact {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .contact > div {
+        width: 100%;
+        max-width: 90%;
+    }
+
+    h3.new-york {
+        font-size: 1.25rem;
+    }
+
+    .third_street p,
+    .phone p {
+        font-size: 0.95rem;
+    }
+}
+
+@media screen and (max-width: 480px) {
+    .bottom-text,
+    .bottom .this {
+        font-size: 0.9rem;
+    }
+
+    h3.new-york {
+        font-size: 1.1rem;
+    }
+
+    .third_street p,
+    .phone p {
+        font-size: 0.85rem;
+    }
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem 10%;
+  background: #fff;
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+  height: 50px;
+}
+
+/* Navbar links */
+.navbar {
+  display: flex;
+  gap: 2rem;
+}
+
+.navbar a {
+   color: white;
+  margin: 1rem 0;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.navbar.active {
+  right: 0;
+}
+
+.navbar a:hover {
+  color: #a87e50;
+}
+
+/* Hamburger Icon */
+.menu-icon {
+    display: none;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* Responsive for Mobile */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
+  }
+
+  .navbar-desktop {
+    display: none;
+  }
+
+  .navbar {
+    position: fixed;
+  top: 0;
+  right: -100%; /* hidden by default */
+  height: 100vh;
+  width: 250px;
+  background-color: black;
+  display: flex;
+  flex-direction: column;
+  padding-top: 5rem;
+  align-items: center;
+  transition: right 0.3s ease;
+  z-index: 9;
+  }
+
+  .navbar.active {
+    display: flex;
+  }
+}

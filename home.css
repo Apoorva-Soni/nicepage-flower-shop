@@ -1,0 +1,1196 @@
+* {
+    margin:0px;
+    padding:0px;
+    box-sizing:border-box;
+}
+
+
+ header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 10%;
+      background: #fff;
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .navbar a {
+      font-size: 1rem;
+      color: black;
+      margin-left: 2rem;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    /* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem 10%;
+  background: #fff;
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+  height: 50px;
+}
+
+/* Navbar links */
+.navbar {
+  display: flex;
+  gap: 2rem;
+}
+
+.navbar a {
+   color: white;
+  margin: 1rem 0;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.navbar.active {
+  right: 0;
+}
+
+.navbar a:hover {
+  color: #a87e50;
+}
+
+/* Hamburger Icon */
+.menu-icon {
+    display: none;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* Responsive for Mobile */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
+  }
+
+  .navbar-desktop {
+    display: none;
+  }
+
+  .navbar {
+    position: fixed;
+  top: 0;
+  right: -100%; /* hidden by default */
+  height: 100vh;
+  width: 250px;
+  background-color: black;
+  display: flex;
+  flex-direction: column;
+  padding-top: 5rem;
+  align-items: center;
+  transition: right 0.3s ease;
+  z-index: 9;
+  }
+
+  .navbar.active {
+    display: flex;
+  }
+}
+
+/* Slideshow container */
+.slideshow-container {
+  max-width:100%;
+  position: relative;
+  margin: auto;
+}
+
+/* Hide the images by default */
+.mySlides {
+  display: none;
+}
+
+/* Next & previous buttons */
+.prev, .next {
+  cursor: pointer;
+  position: absolute;
+  top: 50%;
+  width: auto;
+  margin-top: -22px;
+  padding: 16px;
+  color: white;
+  font-weight: bold;
+  font-size: 18px;
+  transition: 0.6s ease;
+  border-radius: 0 3px 3px 0;
+  user-select: none;
+}
+
+/* Position the "next button" to the right */
+.next {
+  right: 0;
+  border-radius: 3px 0 0 3px;
+}
+
+/* On hover, add a black background color with a little bit see-through */
+.prev:hover, .next:hover {
+  background-color: rgba(0,0,0,0.8);
+}
+
+/* Caption text */
+.text {
+  color: #f2f2f2;
+  font-size: 15px;
+  padding: 8px 12px;
+  position: absolute;
+  bottom: 8px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Number text (1/3 etc) */
+.numbertext {
+  color: #f2f2f2;
+  font-size: 12px;
+  padding: 8px 12px;
+  position: absolute;
+  top: 0;
+}
+
+/* The dots/bullets/indicators */
+.dot {
+  cursor: pointer;
+  height: 15px;
+  width: 15px;
+  margin: 0 2px;
+  background-color: #bbb;
+  border-radius: 50%;
+  display: inline-block;
+  transition: background-color 0.6s ease;
+}
+
+.active, .dot:hover {
+  background-color: #717171;
+}
+
+/* Fading animation */
+.fade {
+  animation-name: fade;
+  animation-duration: 1.5s;
+}
+
+@keyframes fade {
+  from {opacity: .4}
+  to {opacity: 1}
+}
+
+.slider1{
+    display: flex;
+    align-items: center;
+    justify-items: auto;
+}
+
+@media(max-device-width: 480px){
+  .slider1{
+    display: block;
+    align-items: center;
+  }
+    #slider1-text{
+    color: black;
+    background-image:linear-gradient(0deg, rgba(0,0,0,0.4), rgba(0,0,0,0.4)),url("women.jpg");
+    background-size:cover;
+    width: 100%;
+    height:500px;
+    background-position: center; 
+    background-repeat: no-repeat;
+  }
+       #slider2-text{
+    color: black;
+    background-image:linear-gradient(0deg, rgba(0,0,0,0.4), rgba(0,0,0,0.4)),url("a.jpg");
+    background-size:cover;
+    width: 100%;
+    height:500px;
+    background-position: center; 
+    background-repeat: no-repeat;
+  }
+
+    #slider3-text{
+    color: black;
+    background-image:linear-gradient(0deg, rgba(0,0,0,0.4), rgba(0,0,0,0.4)),url("a.jpg");
+    background-size:cover;
+    width: 100%;
+    height:500px;
+    background-position: center; 
+    background-repeat: no-repeat;
+  }
+
+    #flower-delivery{
+         color: rgb(247, 211, 211);
+         font-family: 'Playfair Display',serif;
+         font-size: 40px;
+         padding-top: 300px;
+         padding-left: 50px;  
+    }
+    
+    #image-from{
+        color: white;
+        font-family: 'Playfair Display',serif;
+        font-size: 25px;
+        padding-top: 10px;
+        padding-left: 50px;  
+    }
+    #one{
+    height: 300px;
+    width:200px;
+    margin-top: 0px;
+    padding-top:0px;
+    margin-left:70px;
+    background-color: rgb(206, 204, 204);
+    box-shadow:5px 5px 5px rgb(221, 221, 221); 
+    } 
+
+    #div{
+      padding-top: 150px;
+    }
+
+    #slider1b{
+    width: 100%;
+    height: 500px;
+    background-image:
+    url('fool.jpg'), url(leaf1.png),
+    linear-gradient(to right, rgb(255, 255, 255), rgb(255 255 255 / 0%));
+    background-repeat: no-repeat, no-repeat, no-repeat;
+    background-position:
+    top right,
+    bottom right; 
+    background-size:100%;
+   }
+
+    #slider2b{
+    width: 100%;
+    height: 500px;
+    background-image:
+    url('b0.jpg'), url(leaf1.png),
+    linear-gradient(to right, rgb(255, 255, 255), rgb(255 255 255 / 0%));
+    background-repeat: no-repeat, no-repeat, no-repeat;
+    background-position:
+    top right,
+    bottom right; 
+    background-size:100%;
+   }
+
+   #slider3b{
+    width: 100%;
+    height: 500px;
+    background-image:
+    url('b0.jpg'), url(leaf1.png),
+    linear-gradient(to right, rgb(255, 255, 255), rgb(255 255 255 / 0%));
+    background-repeat: no-repeat, no-repeat, no-repeat;
+    background-position:
+    top right,
+    bottom right; 
+    background-size:100%;
+   }
+
+}
+
+@media(max-device-width: 2000px){
+    .one{
+    width:200px;
+    margin-top: 250px;
+    margin-left: 145px;
+    margin-right: 330px;
+    background-color: rgb(206, 204, 204);
+    box-shadow:5px 5px 5px rgb(221, 221, 221); 
+    }
+}
+
+.menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 25px;
+    height: 18px;
+    cursor: pointer;
+    z-index: 1001; /* Make sure it stays on top */
+}
+
+.menu-toggle span {
+    height: 3px;
+    background-color: black;
+    border-radius: 2px;
+    transition: 0.3s ease;
+}
+
+.navbar {
+    display: flex;
+    gap: 1rem;
+}
+
+.navbar a {
+    font-size: 1.2rem;
+    color: black;
+    font-weight: 500;
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    transition: 0.3s ease;
+}
+
+/* Responsive for small screens */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex;
+    }
+
+    .navbar {
+        position: fixed;
+        top: 70px; /* height of header */
+        right: 0;
+        width: 200px;
+        background: white;
+        flex-direction: column;
+        display: none;
+        padding: 1rem;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        border-radius: 5px 0 0 5px;
+        z-index: 1000;
+    }
+
+    .navbar.show {
+        display: flex;
+    }
+
+    .navbar a {
+        margin: 1rem 0;
+        font-size: 1.2rem;
+        gap: 0;
+    }
+}
+
+
+.header{
+    position: fixed;
+    top:0;
+    left:0;
+    width:100%;
+    padding:2rem 12% 2rem;
+    background: rgb(255, 255, 255);
+    backdrop-filter: blur(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index:5;
+}
+
+
+.navbar a{
+    font-size: 01.2rem;
+    color:black;
+    margin-left: 4rem;
+    font-weight: 500;
+    transition: 0.3s ease;
+    border-bottom: 3px solid transparent;
+    text-decoration: none;
+}
+.slider1-text{
+    color: black;
+    background-image:linear-gradient(0deg, rgba(0,0,0,0.4), rgba(0,0,0,0.4)),url("women.jpg");
+    background-size:cover;
+    width: 50%;
+    height: 950px;
+    background-position: center; 
+    background-repeat: no-repeat;
+}
+
+.flower-delivery{
+    color: rgb(247, 211, 211);
+    font-family: 'Playfair Display',serif;
+    font-size: 90px;
+    padding-top: 600px;
+    padding-left: 150px;  
+}
+
+.image-from{
+    color: white;
+    font-family: 'Playfair Display',serif;
+    font-size: 25px;
+    padding-top: 10px;
+    padding-left: 150px;  
+}
+
+.unsplash-home{
+    color: rgb(255, 115, 0);
+}
+
+.one{
+    margin-top: 250px;
+    margin-left: 145px;
+    margin-right: 330px;
+    background-color: rgb(206, 204, 204);
+    box-shadow:5px 5px 5px rgb(221, 221, 221); 
+}
+
+.one H3,H5{
+  text-align: center;
+  font-size: 20px;
+}
+
+.one h3{
+  padding-top: 20px ;
+}
+.one h5{
+  padding-top: 20px;
+  padding-bottom: 40px;
+  opacity: 0.5;
+}
+
+.slider1b{
+   width: 50%;
+   margin-left: 0px;
+   height: 950px;
+  background-image:
+    url('fool.jpg'), url(leaf1.png),
+    linear-gradient(to right, rgb(255, 255, 255), rgb(255 255 255 / 0%));
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position:
+    top right,
+    bottom right; 
+    background-size: 800px;
+}
+
+.slider2-text{
+    color: black;
+    background-image:linear-gradient(0deg, rgba(0,0,0,0.4), rgba(0,0,0,0.4)),url("a.jpg");
+    background-size:cover;
+    width: 50%;
+    height: 950px;
+    background-position: center; 
+    background-repeat: no-repeat;
+}
+
+.slider2b{
+   width: 50%;
+   margin-left: 0px;
+   height: 950px;
+  background-image:
+    url('b0.jpg'), url(leaf1.png),
+    linear-gradient(to right, rgb(255, 255, 255), rgb(255 255 255 / 0%));
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position:
+    top right,
+    bottom right; 
+    background-size: 900px;
+}
+
+
+.slider3-text{
+    color: black;
+    background-image:linear-gradient(0deg, rgba(0,0,0,0.4), rgba(0,0,0,0.4)),url("b.jpg");
+    background-size:cover;
+    width: 50%;
+    height: 950px;
+    background-position: center; 
+    background-repeat: no-repeat;
+}
+
+.slider3b{
+   width: 50%;
+   margin-left: 0px;
+   height: 950px;
+  background-image:
+    url('c1.jpg'), url(leaf1.png),
+    linear-gradient(to right, rgb(255, 255, 255), rgb(255 255 255 / 0%));
+  background-repeat: no-repeat, no-repeat, no-repeat;
+  background-position:
+    top right,
+    bottom right; 
+    background-size: 850px;
+}
+
+/* Keyframe animations */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.Flower_Delivery_NYC{
+      max-width: 800px;
+      margin: 80px auto;
+     
+}
+
+.Flower_Delivery_NYC h3,
+.Flower_Delivery_NYC p {
+  opacity: 0;
+}
+
+.Flower_Delivery_NYC h3 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: bold;
+  margin-bottom: 25px;
+  text-align: center;
+  animation: slideInLeft 1s ease-out forwards;
+}
+
+.Flower_Delivery_NYC p{
+      font-size: 28px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      text-align: center;
+     animation: slideInRight 1s ease-out forwards;
+}
+
+.contact{
+  display: flex;
+  justify-content:space-around;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px); /* Start 50px lower */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);    /* End at normal position */
+  }
+}
+
+.contact > div {
+  animation: slideInUp 1s ease-out forwards;
+  opacity: 0; /* ensures initial hidden state before animation */
+}
+
+.new-york{
+  font-size: 45px;
+  padding-bottom: 20px;
+}
+
+.third_street{
+  font-size: 25px;
+  font-weight:500;
+  padding-bottom: 20px;
+}
+
+.phone p{
+  font-style: italic;
+  font-size:20px;
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100vw); /* start completely off-screen to the left */
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0); /* end in the correct position */
+  }
+}
+
+/* Apply the animation to the specific section by ID */
+#Featured-flowers {
+  animation: slideInFromLeft 1s ease-out forwards;
+  opacity: 0; /* hide initially before animation runs */
+}
+
+
+
+@media (max-device-width: 480px) {
+    #Flower_Delivery_NYC{
+      max-width: 500px;
+      margin: 50px auto;
+     
+}
+
+    #Flower_Delivery_NYC p{
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      text-align: center;
+}
+
+
+  #contact{
+  display: block;
+  justify-content:space-around;
+  padding-left: 40px;
+  }
+
+  #new-york{
+  font-size: 30px;
+  padding-bottom: 20px;
+}
+
+  #third_street{
+  font-size: 20px;
+  padding-bottom: 20px;
+}
+
+#phone{
+  font-size:10px;  
+  margin-bottom: 50px;
+}
+
+#Featured-flowers{
+  font-size: 20px;
+}
+
+#Featured-flowers p{
+  font-size: 20px;
+}
+
+}
+
+.shop{
+  width:300px;
+  height:450px;
+  margin-left: 60px; 
+}
+
+.image-shop{
+  width:300px;
+  height: 350px;
+  position: absolute;
+    object-fit: cover; 
+}
+
+.rate{
+  margin-left: 20px;
+  background-color: #f2f2f2;
+  font-size: 20px;
+  width:250px;
+  height: 140px;
+  margin-top: 300px;
+  box-shadow: 10px 10px  3px rgb(222, 220, 220);
+  position: absolute;
+ }
+
+.rate p{
+  padding-top:30px;
+  padding-left: 90px;
+  text-decoration: line-through;
+}
+.rate h5{
+  padding-top: 8px;
+}
+
+.grp{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-left:2rem;
+  padding-right:2rem;
+  justify-content: center;
+}
+
+@media(max-device-width: 580px){
+      #grp{
+      grid-template-columns: 1fr;  
+      }
+}
+
+.view-all {
+  display: block;
+  margin: 30px auto; /* centers the button horizontally */
+  padding: 12px 24px;
+  font-size: 16px;
+  background-color: #333;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  max-width: 200px;
+  width: 100%;
+  text-align: center;
+}
+
+/* Hover effect */
+.view-all:hover {
+  background-color: orange;
+}
+
+/* Optional: adjust padding/font for very small devices */
+@media (max-width: 400px) {
+  .view-all {
+    font-size: 14px;
+    padding: 10px 16px;
+  }
+}
+
+.btn-view{
+  margin: 70px;
+}
+
+.btn {
+      display: block; 
+      margin: auto;
+      padding: 15px 30px;
+      font-size: 16px;
+      border: 1px solid black;
+      background-color: transparent;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: 0.3s ease;
+}
+
+.btn:hover {
+  border:none;
+  background-color: rgb(227, 153, 17);
+  color: black;
+}
+
+
+/* Base styles */
+.pink {
+  background-color:#f8cfa9;
+  display: flex;
+  justify-content: center;
+  height: auto;
+  padding: 2rem 0;
+}
+
+.row {
+  background-color: white;
+  display: flex;
+  flex-direction: row;
+  width: 90%;
+  max-width: 1200px;
+  height: auto;
+  gap: 2rem;
+}
+
+.local, .image-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.local h3 {
+  font-size: 2.5rem;
+  margin: 3rem 2rem 1.5rem;
+}
+
+.local p {
+  margin: 0 1.5rem 1.5rem;
+  line-height: 1.8;
+  font-size: 1.25rem;
+}
+
+.freepik {
+  margin-left: 1.5rem;
+}
+
+.btn-view {
+  margin-left: 1.5rem;
+}
+
+/* Image container */
+.image-container {
+  width: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+/* Image */
+.packing {
+  width: 100%;         /* Fill the container */
+  height: 100%;        /* Fill the height of the image container */
+  object-fit: cover;   /* Crop to fill without distortion */
+  display: block;
+}
+
+/* Responsive layout for smaller devices */
+@media (max-width: 780px) {
+  .row {
+    flex-direction: column;
+  }
+
+  .local, .image-container {
+    width: 100%;  /* Stack full-width in mobile view */
+  }
+
+  .packing {
+    width: 100%;
+    height: auto;  /* Keep aspect ratio on mobile */
+    object-fit: cover;
+  }
+}
+
+
+/* Responsive layout for small devices */
+@media (max-width: 780px) {
+  .row {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .local, .image-container {
+    width: 100%;
+  }
+
+  .local h3 {
+    font-size: 2rem;
+    margin: 1rem;
+  }
+
+  .local p {
+    font-size: 1rem;
+    margin: 1rem;
+  }
+
+  .btn-view {
+    margin: 1rem;
+  }
+}
+
+
+.flower-collection h3 {
+  font-size: clamp(2rem, 5vw, 3.5rem); /* scales between 1.5rem and 2.5rem */
+  margin-bottom: 0.75rem;
+  margin-top: 5.75rem;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.flower-collection p {
+  font-size: clamp(1.25rem, 3vw, 1.75rem); /* scales between 1rem and 1.25rem */
+  line-height: 1.6;
+  margin-bottom: 5.5rem;
+  text-align: center;
+
+}
+
+/* Optional: Adjust margins/padding on smaller screens */
+@media (max-width: 480px) {
+  .flower-collection h3 {
+    margin-bottom: 0.5rem;
+  }
+
+  .flower-collection p {
+    margin-bottom: 1rem;
+  }
+}
+
+.Collectins {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      padding: 2rem 5rem;
+      justify-content: center;
+      max-width: 1400px;
+      margin: auto;
+    }
+
+    .card {
+      background-color: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      text-align: center;
+      width: 100%;
+      max-width: 350px;         /* Controls max width of card */
+      height: 400px;            /*  Fixed height for desktop */
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      margin: auto;             /*  Center cards in each grid cell */
+    }
+
+    .card img {
+      width: 100%;
+      height: 65%;
+      object-fit: cover;
+    }
+
+    .card-text {
+      padding: 1rem;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      flex-grow: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Tablet */
+    @media (max-width: 1024px) {
+      .Collectins {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 1.5rem 2rem;
+      }
+
+      .card {
+        height: 350px;
+        max-width: 320px;
+      }
+
+      .card img {
+        height: 60%;
+      }
+    }
+
+    /* Mobile */
+    @media (max-width: 768px) {
+      .Collectins {
+        grid-template-columns: 1fr;
+        padding: 1rem;
+      }
+
+      .card {
+        height: 300px;
+        max-width: 100%;
+      }
+
+      .card img {
+        height: 60%;
+      }
+    }
+
+.card {
+      width: 350px;
+      height: 350px; /* Increased height */
+      border-radius: 8px;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      font-family: Arial, sans-serif;
+    }
+
+    .card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover; /* Keeps image filling the area nicely */
+      display: block;
+    }
+
+    .card-text {
+      position: absolute;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: white;
+      padding: 10px 20px;
+      border-radius: 6px;
+      font-weight: bold;
+      font-size: 16px;
+      color: #333;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+    }
+
+    .ef {
+  text-align: center;
+  padding: 50px 20px;
+  background-color: #f8cfa9;
+}
+
+.ef h3 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 40px;
+  color: #000;
+}
+
+.event {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 40px;
+}
+
+.event1 {
+  background-color: #fff;
+  max-width: 500px;
+  width: 100%;
+  padding: 25px;
+  box-sizing: border-box;
+  text-align: center;
+  border-radius: 0;
+  box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+}
+.event1 img {
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+
+.event1 h4 {
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin: 20px 0 10px;
+  color: #000;
+}
+
+.event1 p {
+  font-size: 1rem;
+  color: #333;
+  line-height: 1.6;
+  padding: 0 10px;
+}
+
+/* Credit section at bottom */
+.ef .credit {
+  font-size: 1rem;
+  margin-top: 40px;
+  color: #333;
+}
+
+.ef .credit a {
+  color: #000;
+  text-decoration: underline;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .event {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .event1 {
+    max-width: 90%;
+  }
+
+  .ef h3 {
+    font-size: 2rem;
+  }
+
+  .event1 h4 {
+    font-size: 1.3rem;
+  }
+
+  .event1 p {
+    font-size: 0.9rem;
+  }
+}
+
+.form {
+  background-size: cover;
+  background-position: center;
+  color: #ffffff;
+  text-align: center;
+  padding: 40px 20px;
+  background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url("girl.jpg");
+}
+
+.join {
+  margin-bottom: 20px;
+  padding-top: 20px;
+  font-size: 1.8rem;
+  line-height: 1.4;
+}
+
+.info {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 20px;
+}
+
+.enter_name {
+  width: 300px;
+  max-width: 80%;
+  height: 45px;
+  padding: 10px;
+  font-size: 1rem;
+  border: none;
+  border-radius: 5px;
+}
+
+.btn-submit {
+  width: 120px;
+  height: 45px;
+  border: none;
+  border-radius: 5px;
+  background-color: rgb(248, 175, 40);
+  font-size: 1rem;
+  cursor: pointer;
+  color: black;
+}
+
+.shample {
+  color: white;
+  margin: 0 auto;
+  padding-top: 30px;
+  max-width: 90%;
+  text-align: center;
+  font-size: 1rem;
+}
+
+.image-freepik {
+  color: white;
+  padding-top: 20px;
+  padding-bottom: 100px;
+  font-size: 0.9rem;
+}
+
+.bottom {
+  background-color: rgb(62, 62, 62);
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.bottom-text {
+  color: white;
+  padding-bottom: 40px;
+  font-size: 1rem;
+}
+
+.this {
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .enter_name,
+  .btn-submit {
+    width: 80%;
+    max-width: 100%;
+    margin-bottom: 10px;
+  }
+
+  .info {
+    flex-direction: column;
+    align-items: center;
+    padding: 0;
+  }
+
+  .join {
+    font-size: 1.4rem;
+  }
+
+  .sample {
+    font-size: 0.9rem;
+  }
+}

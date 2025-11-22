@@ -1,0 +1,616 @@
+ * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: Arial, sans-serif;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      padding: 1.5rem 10%;
+      background: #fff;
+      backdrop-filter: blur(10px);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+    }
+
+    .navbar a {
+      font-size: 1rem;
+      color: black;
+      margin-left: 2rem;
+      text-decoration: none;
+      transition: 0.3s;
+    }
+
+    section {
+      margin-top: 100px;
+    }
+
+    .video-section {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+    }
+
+    .video-section video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+    }
+
+    .video-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(0, 0, 0, 0.5);
+      z-index: 1;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 50%;
+      left: 8%;
+      transform: translateY(-50%);
+      color: white;
+      max-width: 500px;
+      z-index: 2;
+    }
+
+    .overlay h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+    }
+
+    .overlay p {
+      font-size: 1.2rem;
+      margin-bottom: 15px;
+      line-height: 1.6;
+    }
+
+    .overlay a.button {
+      display: inline-block;
+      padding: 12px 24px;
+      border: 2px solid white;
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    .overlay a.button:hover {
+      background: white;
+      color: black;
+    }
+
+    /* ✅ Responsive Styles */
+    @media (max-width: 768px) {
+      .overlay {
+        left: 5%;
+        max-width: 90%;
+        text-align: center;
+      }
+
+      .overlay h1 {
+        font-size: 2.2rem;
+      }
+
+      .overlay p {
+        font-size: 1rem;
+      }
+
+      .overlay a.button {
+        padding: 10px 20px;
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .overlay h1 {
+        font-size: 1.8rem;
+      }
+
+      .overlay p {
+        font-size: 0.9rem;
+      }
+
+      .overlay a.button {
+        padding: 8px 16px;
+        font-size: 0.85rem;
+      }
+    }
+
+    .overlay a.button {
+  display: inline-block;
+  padding: 12px 24px;
+  border: 2px thin white;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  background: transparent;
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+}
+
+.overlay a.button:hover {
+  background-color: orange;
+  color: black;
+  transform: scale(1.05); /* subtle zoom effect */
+}
+
+.find-the-gift{
+    font-size: clamp(1.8rem, 5vw, 3.5rem); /* min: 1.8rem, prefers 5vw, max: 3.5rem */
+  text-align: center;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Arial', sans-serif;
+  background: #fff;
+}
+
+.product-section {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  padding: 40px 20px;
+  gap: 80px;
+}
+
+.product-card {
+  background: #f5f5f5;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.3s ease;
+  max-width: 280px;
+  text-align: center;
+}
+
+.product-card:hover {
+  transform: translateY(-5px);
+}
+
+.product-card img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.product-info {
+  padding: 20px 15px;
+}
+
+.product-info h3 {
+  margin: 0;
+  font-size: 1.2rem;
+  color: #333;
+}
+
+.product-info p {
+  margin: 10px 0 0;
+  font-size: 1.1rem;
+  color: #777;
+  font-weight: bold;
+}
+
+
+    .slider-container {
+      max-width: 1000px;
+      margin: 50px auto;
+      overflow: hidden;
+      position: relative;
+      border-radius: 10px;
+    }
+
+    .slider {
+      display: flex;
+      transition: transform 0.6s ease-in-out;
+    }
+
+    .slide {
+      min-width: 100%;
+      text-align: center;
+      padding: 20px;
+    }
+
+    .slide img {
+      width: 100%;
+      max-height: 450px;
+      object-fit: cover;
+      border-radius: 10px;
+    }
+
+    .slide h2 {
+      margin-top: 20px;
+      font-size: 24px;
+      font-weight: 700;
+    }
+
+    .slide p {
+      margin-top: 10px;
+      font-size: 16px;
+      color: #555;
+      max-width: 800px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(255, 255, 255, 0.8);
+      border: none;
+      font-size: 24px;
+      padding: 10px;
+      border-radius: 50%;
+      cursor: pointer;
+      z-index: 1;
+    }
+
+    .arrow.left {
+      left: 15px;
+    }
+
+    .arrow.right {
+      right: 15px;
+    }
+
+    @media (max-width: 600px) {
+      .slide h2 {
+        font-size: 20px;
+      }
+
+      .slide p {
+        font-size: 14px;
+      }
+
+      .arrow {
+        font-size: 20px;
+        padding: 8px;
+      }
+    }
+
+
+    .FAQs {
+  background-color: #f5f5f5; /* lighter background for better readability */
+  padding: 40px 20px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+
+.faq-heading {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+  color: #333;
+}
+
+.faq-heading h3 {
+  font-size: 2rem;
+  margin-bottom: 20px;
+}
+
+.faq-heading p {
+  font-size: 1.1rem;
+  color: #555;
+  line-height: 1.6;
+}
+
+/* Responsive typography */
+@media (max-width: 600px) {
+  .faq-heading h3 {
+    font-size: 1.5rem;
+  }
+
+  .faq-heading p {
+    font-size: 1rem;
+  }
+}
+
+.faq-section {
+  max-width: 800px;
+  margin: 60px auto;
+  padding: 20px;
+  text-align: center;
+}
+
+.faq-section h2 {
+  font-size: 36px;
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.faq-description {
+  color: #3366cc;
+  font-style: italic;
+  margin-bottom: 30px;
+  font-size: 16px;
+}
+
+.faq-box {
+  background: white;
+  border-radius: 4px;
+  margin: 10px 50px;
+  padding: 20px;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.3s ease;
+  box-shadow: 0 0 4px rgba(0,0,0,0.1);
+}
+
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  font-weight: bold;
+  font-size: 16px;
+}
+
+.faq-answer {
+  padding-top: 10px;
+  font-size: 14px;
+  color: #333;
+}
+
+.faq-box:not(.active) .faq-answer {
+  display: none;
+}
+
+
+/* Keyframe animations */
+@keyframes slideInLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    opacity: 0;
+    transform: translateX(100px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+
+.Flower_Delivery_NYC{
+      max-width: 800px;
+      margin: 80px auto;
+     
+}
+
+.Flower_Delivery_NYC h3,
+.Flower_Delivery_NYC p {
+  opacity: 0;
+}
+
+.Flower_Delivery_NYC h3 {
+      font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: bold;
+  margin-bottom: 25px;
+  text-align: center;
+  animation: slideInLeft 1s ease-out forwards;
+}
+
+.Flower_Delivery_NYC p{
+      font-size: 28px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      text-align: center;
+     animation: slideInRight 1s ease-out forwards;
+}
+
+
+
+.contact{
+  display: flex;
+  justify-content:space-around;
+}
+
+@keyframes slideInUp {
+  from {
+    opacity: 0;
+    transform: translateY(50px); /* Start 50px lower */
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);    /* End at normal position */
+  }
+}
+
+.contact > div {
+  animation: slideInUp 1s ease-out forwards;
+  opacity: 0; /* ensures initial hidden state before animation */
+}
+
+.new-york{
+  font-size: 45px;
+  padding-bottom: 20px;
+}
+
+.third_street{
+  font-size: 25px;
+  font-weight:500;
+  padding-bottom: 20px;
+}
+
+.phone p{
+  font-style: italic;
+  font-size:20px;
+}
+
+@keyframes slideInFromLeft {
+  from {
+    opacity: 0;
+    transform: translateX(-100vw); /* start completely off-screen to the left */
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0); /* end in the correct position */
+  }
+}
+
+
+
+@media (max-device-width: 480px) {
+    #Flower_Delivery_NYC{
+      max-width: 500px;
+      margin: 50px auto;
+     
+}
+
+    #Flower_Delivery_NYC p{
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 30px;
+      text-align: center;
+}
+
+
+  #contact{
+  display: block;
+  justify-content:space-around;
+  padding-left: 40px;
+  }
+
+  #new-york{
+  font-size: 30px;
+  padding-bottom: 20px;
+}
+
+  #third_street{
+  font-size: 20px;
+  padding-bottom: 20px;
+}
+
+#phone{
+  font-size:10px;  
+  margin-bottom: 50px;
+}
+
+#Featured-flowers{
+  font-size: 20px;
+}
+
+#Featured-flowers p{
+  font-size: 20px;
+}
+
+}
+
+
+.bottom {
+  background-color: rgb(62, 62, 62);
+  text-align: center;
+  padding: 30px 20px;
+}
+
+.bottom-text {
+  color: white;
+  padding-bottom: 150px;
+  font-size: 1rem;
+}
+
+.this {
+  color: #ffffff;
+  font-size: 0.95rem;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem 10%;
+  background: #fff;
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+  height: 50px;
+}
+
+/* Navbar links */
+.navbar {
+  display: flex;
+  gap: 2rem;
+}
+
+.navbar a {
+   color: white;
+  margin: 1rem 0;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.navbar.active {
+  right: 0;
+}
+
+.navbar a:hover {
+  color: #a87e50;
+}
+
+/* Hamburger Icon */
+.menu-icon {
+    display: none;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* Responsive for Mobile */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
+  }
+
+  .navbar-desktop {
+    display: none;
+  }
+
+  .navbar {
+    position: fixed;
+  top: 0;
+  right: -100%; /* hidden by default */
+  height: 100vh;
+  width: 250px;
+  background-color: black;
+  display: flex;
+  flex-direction: column;
+  padding-top: 5rem;
+  align-items: center;
+  transition: right 0.3s ease;
+  z-index: 9;
+  }
+
+  .navbar.active {
+    display: flex;
+  }
+}

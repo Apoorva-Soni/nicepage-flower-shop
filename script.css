@@ -1,0 +1,306 @@
+*{
+    margin:0px;
+    padding:0px;
+    box-sizing:border-box;
+}
+
+body {
+      margin: 0;
+      padding: 0;
+      background-color: #ffffff;
+      color: #111;
+      text-align: center;
+}
+
+.img img {
+    width: 100%;
+    height: auto;
+    display: block;
+    max-width: 100%;
+}
+
+/* Header */
+.header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  padding: 1.5rem 10%;
+  background: #fff;
+  backdrop-filter: blur(10px);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 10;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+
+.logo {
+  height: 50px;
+}
+
+/* Navbar links */
+.navbar {
+  display: flex;
+  gap: 2rem;
+}
+
+.navbar a {
+   color: black;
+  margin: 1rem 0;
+  font-size: 1.2rem;
+  text-decoration: none;
+}
+
+.navbar.active {
+  right: 0;
+}
+
+.navbar a:hover {
+  color: #a87e50;
+}
+
+/* Hamburger Icon */
+.menu-icon {
+    display: none;
+  font-size: 2rem;
+  cursor: pointer;
+}
+
+/* Responsive for Mobile */
+@media (max-width: 768px) {
+  .menu-icon {
+    display: block;
+  }
+
+  .navbar-desktop {
+    display: none;
+  }
+  .navbar a {
+   color: white;
+  
+}
+
+  .navbar {
+    position: fixed;
+  top: 0;
+  right: -100%; /* hidden by default */
+  height: 100vh;
+  width: 250px;
+  background-color: black;
+  display: flex;
+  flex-direction: column;
+  padding-top: 5rem;
+  align-items: center;
+  transition: right 0.3s ease;
+  z-index: 9;
+  }
+
+  .navbar.active {
+    display: flex;
+      right: 0;
+  }
+}
+
+
+.heading1{
+    font-size: 70px;
+    padding-top: 70px;
+    padding-left: 350px;
+    padding-bottom: 50px;
+    font-weight: bold;
+}
+
+.welcome-section {
+      max-width: 800px;
+      margin: 100px auto;
+      padding: 0 20px;
+}
+
+.welcome-section h1 {
+      font-size: 42px;
+      font-weight: bold;
+      margin-bottom: 30px;
+}
+
+.welcome-section p {
+      font-size: 18px;
+      line-height: 1.6;
+      margin-bottom: 40px;
+}
+
+.welcome-section .btn {
+      padding: 12px 28px;
+      font-size: 16px;
+      border: 1px solid black;
+      background-color: transparent;
+      cursor: pointer;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      transition: 0.3s ease;
+}
+
+.welcome-section .btn:hover {
+  background-color: black;
+  color: white;
+}
+
+.Meet-heading{
+    font-size:50px;
+    font-weight: bold;
+    padding-bottom: 20px;
+}
+
+@media(max-device-width: 480px){
+      
+        #Heading-Meet{
+            font-size:30px;
+            font-weight: bolder;
+            padding-bottom: 30px;
+            
+        }
+}
+
+
+@media(max-device-width: 600px){     
+        #Heading-Meet{
+            font-size:40px;
+            font-weight:bolder;
+            padding-bottom: 30px;
+        }
+}
+
+.person{
+    background-color: rgb(232, 231, 231);
+    width:300px;
+    padding:30px;
+    height: 450px;
+    
+}
+
+.image{
+    width:250px;
+    height: 300px;
+}
+
+.meetTheTeam {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  padding-left:5rem;
+  padding-right: 5rem;
+  justify-content: center;
+}
+
+@media(max-device-width: 580px){
+      #team-meet{
+       grid-template-columns: 1fr;  
+      }
+}
+
+.person img {
+    width: 100%;
+}
+
+.person h3{
+    padding-top: 10px;
+    font-size: 25px;
+}
+.person p{
+    padding-top: 10px;
+    font-size: 20px;
+    text-transform: italic;
+    padding-bottom: 10px;
+}
+/* Form Section */
+.form {
+  background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)), url("girl.jpg");
+  background-size: cover;
+  background-position: center;
+  padding: 50px 20px;
+  color: white;
+  text-align: center;
+}
+
+.join {
+  font-size: 2rem;
+  margin-bottom: 30px;
+}
+
+.info {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.enter_name {
+  width: 300px;
+  max-width: 100%;
+  height: 45px;
+  padding: 10px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1rem;
+}
+
+.btn-submit {
+  width: 120px;
+  height: 45px;
+  background-color: rgb(248, 175, 40);
+  color: black;
+  font-weight: bold;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 1rem;
+}
+
+.sample {
+  max-width: 600px;
+  margin: 20px auto;
+  padding: 0 10px;
+  font-size: 1rem;
+}
+
+.image-freepik {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: white;
+}
+
+/* Bottom Section */
+.bottom {
+  background-color: rgb(62, 62, 62);
+  padding: 30px 20px;
+  text-align: center;
+}
+
+.bottom-text {
+  color: white;
+  margin-bottom: 20px;
+  font-size: 1rem;
+}
+
+.this {
+  color: white;
+  font-size: 0.95rem;
+}
+
+/* Responsive Tweaks */
+@media (max-width: 600px) {
+  .join {
+    font-size: 1.5rem;
+  }
+
+  .enter_name,
+  .btn-submit {
+    width: 90%;
+    height: 45px;
+  }
+
+  .sample {
+    font-size: 0.9rem;
+  }
+}

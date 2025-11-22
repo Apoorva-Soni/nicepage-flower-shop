@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="About.css">
+    <title>Document</title>
+</head>
+<body>
+
+       <header class="header">
+            <img src="logo.png" alt="HB & Sons Logo" class="logo">
+
+            <div class="menu-icon" onclick="toggleMenu()">☰</div>
+            
+            <nav class="navbar" id="navbar">
+                <a href="home.html" >Home</a>
+                <a href="About.html" >About</a>
+                <a href="Collection.html" >Our Collectins</a>
+            </nav>
+        </header>
+
+    <section>
+    <div class="video-section">
+      <video autoplay muted loop playsinline>
+        <source src="video1.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+      </video>
+
+      <div class="video-overlay"></div>
+
+      <div class="overlay">
+        <h1>About Us</h1>
+        <p>Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+        <p>Excepteur sint occaecat cupidatat non proident.</p>
+        <p style="font-size: 1rem;">Image from <a href="#" style="color: white; text-decoration: underline;">Vecteezy</a></p>
+        <a href="#" class="button">LEARN MORE</a>
+      </div>
+    </div>
+  </section>
+  <section>
+    <h1 class="find-the-gift">Find the Right Gift</h1>
+  </section>
+  <section class="product-section">
+    <div class="product-card">
+      <img src="f4.jpg" alt="Rosy Bouquet">
+      <div class="product-info">
+        <h3>Rosy Bouquet</h3>
+        <p>$150.00</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="vickie.jpg" alt="Bouquet Holder">
+      <div class="product-info">
+        <h3>Elegant Blooms</h3>
+        <p>$150.00</p>
+      </div>
+    </div>
+
+    <div class="product-card">
+      <img src="f1.jpg" alt="In Your Arms">
+      <div class="product-info">
+        <h3>In Your Arms</h3>
+        <p>$150.00</p>
+      </div>
+    </div>
+  </section>
+
+   <section>
+    <h1 class="find-the-gift">Who are we?</h1>
+  </section>
+
+  <section>
+     <div class="slider-container">
+    <button class="arrow left" onclick="prevSlide()">&#8249;</button>
+    <div class="slider" id="slider">
+      <!-- Slide 1: Our History -->
+      <div class="slide">
+        <img src="b0.jpg" alt="Our History">
+        <h2>Our History</h2>
+        <p>
+          Sample text. Click to select the text box. Click again or double click to start editing the text. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+        </p>
+      </div>
+
+      <!-- Slide 2: Our Mission -->
+      <div class="slide">
+        <img src="girl12.jpg" alt="Our Mission">
+        <h2>Our Mission</h2>
+        <p>
+         Sample text. Click to select the text box. Click again or double click to start editing the text. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+        </p>
+      </div>
+
+      <!-- Slide 3: Meet the Team -->
+      <div class="slide">
+        <img src="pinkaprin.jpg" alt="Meet The Team">
+        <h2>Meet the Team</h2>
+        <p>
+         Sample text. Click to select the text box. Click again or double click to start editing the text. Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat. 
+        </p>
+      </div>
+    </div>
+    <button class="arrow right" onclick="nextSlide()">&#8250;</button>
+  </div>
+  </section>
+
+  <section>
+    <div class="FAQs">
+      <div class="faq-heading">
+        <h3>FAQs</h3>
+        <p>Sample text. Click to select the text box. Click again or double click to start editing the text. While we enjoy chatting, we decided to streamline things by compiling answers to your frequently asked questions.</p>
+      </div>
+
+      <div class="faq-box">
+    <div class="faq-question">Where do you deliver? <span>+</span></div>
+    <div class="faq-answer">Answer. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur id suscipit ex. Suspendisse rhoncus laoreet purus quis elementum. Phasellus sed efficitur dolor, et ultricies sapien. Quisque fringilla sit amet dolor commodo efficitur. Aliquam et sem odio. In ullamcorper nisi nunc, et molestie ipsum iaculis sit amet.</div>
+  </div>
+
+  <div class="faq-box active">
+    <div class="faq-question">When do you deliver? <span>+</span></div>
+    <div class="faq-answer">Answer. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur id suscipit ex. Suspendisse rhoncus laoreet purus quis elementum. Phasellus sed efficitur dolor, et ultricies sapien. Quisque fringilla sit amet dolor commodo efficitur. Aliquam et sem odio. In ullamcorper nisi nunc, et molestie ipsum iaculis sit amet.</div>
+  </div>
+
+  <div class="faq-box">
+    <div class="faq-question">Same day & selected day NYC delivery <span>+</span></div>
+    <div class="faq-answer">Answer. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur id suscipit ex. Suspendisse rhoncus laoreet purus quis elementum. Phasellus sed efficitur dolor, et ultricies sapien. Quisque fringilla sit amet dolor commodo efficitur. Aliquam et sem odio. In ullamcorper nisi nunc, et molestie ipsum iaculis sit amet.</div>
+  </div>
+
+  <div class="faq-box">
+    <div class="faq-question">I'm having issues ordering... <span>+</span></div>
+    <div class="faq-answer">Answer. Lorem ipsum dolor sit amet, consectetur adipiscing elit. Curabitur id suscipit ex. Suspendisse rhoncus laoreet purus quis elementum. Phasellus sed efficitur dolor, et ultricies sapien. Quisque fringilla sit amet dolor commodo efficitur. Aliquam et sem odio. In ullamcorper nisi nunc, et molestie ipsum iaculis sit amet.</div>
+  </div>
+    </div>
+  </section>
+
+   <section>
+        <div class="Flower_Delivery_NYC" >
+            <h3>Flower Delivery NYC</h3>
+            <p>Discover the exquisite beauty of our floral creations, unmatched in New York City, ideal for expressing your heartfelt sentiments. Enjoy prompt delivery in Manhattan & Brooklyn when ordered by 3:00 PM for same-day service.</p>
+        </div>
+    </section>
+
+    <section>
+        <div class="contact" id="contact">
+            <div >
+                <h3 class="new-york" id="new-york">New York</h3>
+                <div class="third_street" id="third_street">
+                    <p>232 Third Street North </p>
+                    <p>Suite 451 </p>
+                    <p>La Crosse, WI 54623</p>
+                    <p>USA</p>
+                </div>
+                <div class="phone" id="phone">
+                <p>Tel: <a href="#" style="color: rgb(184, 121, 3);">+1 123.456.4343</a></p><br>
+                <p>Fax: <a href="#" style="color: rgb(184, 121, 3);">+1 123.456.4399</a></p>
+                </div>
+            </div>
+            <div>
+                <h3 class="new-york" id="new-york">Manhattan</h3>
+                <div class="third_street" id="third_street">
+                    <p>132 Laurel Lane</p>
+                    <p>Flushing, NY 11354</p>
+                    <p>USA</p>
+                </div>
+                <div class="phone" id="phone">
+                <p>Tel:<a href="#" style="color: rgb(184, 121, 3);">+1 123.456.4343</a></p><br>
+                <p>Fax:<a href="#" style="color: rgb(184, 121, 3);">+1 123.456.4399</a></p>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="bottom">
+        <p class="bottom-text">Sample text. Click to select the Text Element.</p>
+        <p class="this">This site was created with the <a style="color:rgb(250, 204, 79)" href="#">Nicepage</a></p>
+    </section>
+
+    <script src="About.js" ></script>
+</body>
+</html>

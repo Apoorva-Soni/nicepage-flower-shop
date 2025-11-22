@@ -1,0 +1,381 @@
+jQuery(document).ready(function($) {
+    var input = document.querySelector("#mobile_number");
+    window.intlTelInput(input, {
+        initialCountry: "in",
+        separateDialCode: true,
+        preferredCountries: ["in"],
+        utilsScript: "https://cdnjs.cloudflare.com/ajax/libs/intl-tel-input/17.0.8/js/utils.js"
+    });
+});
+
+document.getElementById('book_free_class_enroll').addEventListener('submit', function (event) {
+    event.preventDefault();
+    const name = document.getElementById('inputname').value;
+    const mobile_number = document.getElementById('mobile_number').value;
+    const education_id = document.getElementById('education_id').value;
+    const course_id = document.getElementById('course_id').value;
+    const rawDialCode = document.querySelector('.iti__selected-dial-code').innerText;
+    const dialCode = rawDialCode.replace(/\D/g, '');
+
+    let isValid = true;
+
+    if (!name) {
+        document.getElementById('name_error').style.display = 'block';
+        isValid = false;
+    } else {
+        document.getElementById('name_error').style.display = 'none';
+    }
+
+    if (!mobile_number || !/^\d{10}$/.test(mobile_number)) {
+        document.getElementById('phone_error').style.display = 'block';
+        isValid = false;
+    } else {
+        document.getElementById('phone_error').style.display = 'none';
+    }
+
+    if (education_id === "Select Education") {
+        document.getElementById('education_error').style.display = 'block';
+        isValid = false;
+    } else {
+        document.getElementById('education_error').style.display = 'none';
+    }
+
+    if (course_id === "Select Course") {
+        document.getElementById('course_error').style.display = 'block';
+        isValid = false;
+    } else {
+        document.getElementById('course_error').style.display = 'none';
+    }
+
+    if (!isValid) {
+        return;
+    }
+
+//     if (dialCode.startsWith('91')) {
+//         // Trigger OTP verification modal
+//         document.getElementById('otp_verification_modal').style.display = 'block';
+//         document.getElementById('displayed_mobile_number').innerText = mobile_number;
+// 		sendLeadData(name, mobile_number, education_id, course_id, dialCode);
+//     } else {
+        sendLeadData(name, mobile_number, education_id, course_id, dialCode);
+//     }
+});
+
+function sendLeadData(name, mobile_number, education_id, course_id, dialCode) {
+    const data = {
+        name,
+        mobile_number,
+        education_id,
+        course_id,
+        lead_type: 3,
+        lead_source: 11,
+        country_code: dialCode
+    };
+
+    console.log('Sending data:', data);
+
+    fetch('https://devapi.digitaltyari.com/crm-backend/public/services-api/store-leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(data)
+    })
+    .then(response => {
+        console.log('Response Status:', response.status);
+        console.log('Response Headers:', response);
+           
+//         if (!response.ok) {
+//             return response.text().then(text => { throw new Error(text); });
+//         }
+//         return response.json();
+console.log(dialCode);
+         if(dialCode == 91 && response.mobile_number_verified == false){
+			document.getElementById('otp_verification_modal').style.display = 'block';
+            document.getElementById('displayed_mobile_number').innerText = mobile_number;
+		}else{
+			 const successMessage = document.getElementById('success_message');
+			successMessage.innerText = 'Your demo has been booked successfully.';
+			successMessage.style.display = 'block';
+			document.getElementById('book_free_class_enroll').reset();
+			document.getElementById('name_error').style.display = 'none';
+			document.getElementById('phone_error').style.display = 'none';
+			document.getElementById('education_error').style.display = 'none';
+			document.getElementById('course_error').style.display = 'none';
+			setTimeout(() => {
+				successMessage.style.display = 'none';
+			}, 10000);
+		}
+    })
+    .then(data => {
+        console.log('Success:', data);
+		console.log(dialCode);
+		if(dialCode == 91 && data.mobile_number_verified == false){
+			document.getElementById('otp_verification_modal').style.display = 'block';
+            document.getElementById('displayed_mobile_number').innerText = mobile_number;
+		}else{
+			 const successMessage = document.getElementById('success_message');
+			successMessage.innerText = 'Your demo has been booked successfully.';
+			successMessage.style.display = 'block';
+			document.getElementById('book_free_class_enroll').reset();
+			document.getElementById('name_error').style.display = 'none';
+			document.getElementById('phone_error').style.display = 'none';
+			document.getElementById('education_error').style.display = 'none';
+			document.getElementById('course_error').style.display = 'none';
+			setTimeout(() => {
+				successMessage.style.display = 'none';
+			}, 10000);
+		}
+        
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        const errorMessage = document.getElementById('success_message');
+        errorMessage.innerText = 'There was a problem with your request: ' + error.message;
+        errorMessage.style.display = 'block';
+        errorMessage.classList.add('alert-danger');
+        errorMessage.classList.remove('alert-success');
+        setTimeout(() => {
+            errorMessage.style.display = 'none';
+            errorMessage.classList.remove('alert-danger');
+            errorMessage.classList.add('alert-success');
+        }, 10000);
+    });
+}
+
+function verifyOtp() {
+    const otp = [
+        document.getElementById('otp_input_1').value,
+        document.getElementById('otp_input_2').value,
+        document.getElementById('otp_input_3').value,
+        document.getElementById('otp_input_4').value,
+        document.getElementById('otp_input_5').value,
+        document.getElementById('otp_input_6').value
+    ].join('');
+
+    if (otp.length === 6) {
+        const name = document.getElementById('inputname').value;
+        const mobile_number = document.getElementById('mobile_number').value;
+        const education_id = document.getElementById('education_id').value;
+        const course_id = document.getElementById('course_id').value;
+        sendLeadData(name, mobile_number, education_id, course_id, '91'); // Pass '91' for country code
+        document.getElementById('otp_verification_modal').style.display = 'none';
+    } else {
+        alert('Please enter a valid 6-digit OTP.');
+    }
+}
+
+function resendOtp() {
+    alert('OTP resend functionality to be implemented.');
+}
+
+
+
+(function ($) {
+    "use strict";
+    
+    /* Sticky header */
+    var fixnav = function () {
+        var magineheadermenuheight = $("#magine-header-menu").outerHeight();
+        if ($("#magine-header").length) {
+            var magineheaderheight = $("#magine-header").outerHeight();
+            $(window).bind("scroll", function () {
+                if ($(this).scrollTop() > magineheaderheight) {
+                    $("#magine-header-menu").addClass("stick");
+                    $("body").css('padding-top', magineheadermenuheight);
+                } else {
+                    $("#magine-header-menu").removeClass("stick");
+                    $("body").css('padding-top', 0);
+                }
+            });
+        }
+    };
+    
+    /* BACKGROUND IMAGES */
+    var MagineBgImages = function () {
+        var magine_img = $('#magine-page-title').data('img'); 
+        if(magine_img) {
+            $('#magine-page-title').css('background-image', 'url("' + magine_img + '")');
+        }
+        $('#magine-main-wrapper').find('.card-featured-img').each(function () {
+            var magine_post_img = $(this).data('img'); 
+            if(magine_post_img) {
+                $(this).css('background-image', 'url("' + magine_post_img + '")');
+            }
+        });
+    };
+    
+    /* BS4 Dropdown */
+    var bs4dropdown = function () {
+        var ww = document.body.clientWidth;
+        var bs4menuevent = '';
+        var bs4toggle = $('body').find( '.dropdown-menu a.dropdown-toggle' );
+        if (ww <= 991) {
+            bs4menuevent = 'click';
+        } else {
+            bs4menuevent = 'mouseover';
+        }
+        bs4toggle.unbind('click');
+        bs4toggle.unbind('mouseover');
+        bs4toggle.bind( bs4menuevent, function ( e ) {
+        var $el = $( this );
+        var $parent = $( this ).offsetParent( ".dropdown-menu" );
+        if ( !$( this ).next().hasClass( 'show' ) ) {
+            $( this ).parents( '.dropdown-menu' ).first().find( '.show' ).removeClass( "show" );
+        }
+        var $subMenu = $( this ).next( ".dropdown-menu" );
+        $subMenu.toggleClass( 'show' );
+        
+        $( this ).parent( "li" ).toggleClass( 'show' );
+
+        $( this ).parents( 'li.nav-item.dropdown.show' ).on( 'hidden.bs.dropdown', function ( e ) {
+            $( '.dropdown-menu .show' ).removeClass( "show" );
+        } );
+        
+         if ( !$parent.parent().hasClass( 'navbar-nav' ) ) {
+             if (magine_script_vars.magine_language == 'default') {
+                 $el.next().css( { "top": $el[0].offsetTop, "left": $parent.outerWidth() } );
+             } else {
+                 $el.next().css( { "top": $el[0].offsetTop, "right": $parent.outerWidth() } );
+             }
+        }
+
+        return false;
+    } );
+    };
+
+    /* GO TO TOP BUTTON */
+    $("#magine-gototop").on('click', function (e) {
+        e.preventDefault();
+        $("html, body").animate({
+            scrollTop: 0
+        }, 500);
+        return false;
+    });
+    
+    /* FULLSCREEN SEARCH */
+    $("#magine-open-search").on('click', function (e) {
+        e.preventDefault();
+        $("#magine-fullscreen-search").fadeIn(200);
+    });
+    
+    $("#magine-close-search").on('click', function (e) {
+        e.preventDefault();
+        $("#magine-fullscreen-search").fadeOut(200);
+    });
+    
+    /* CONTACT FORM 7 */
+    $("body").find("div.wpcf7-response-output").on('click', function () {
+        $(this).fadeOut();
+    });
+    
+    /* EVENTS */  
+    $(document).ready(function () {
+        if (magine_script_vars.magine_sticky_menu == 'enabled') {
+            fixnav();
+        }  
+        bs4dropdown();
+        MagineBgImages();
+        $('body').find('select').addClass('custom-select');
+        $('.magine-masonry-grid').egemenerdMasonry();
+    });
+    
+    $(window).on('resize orientationchange', function () {
+        bs4dropdown();
+    });
+	
+
+//     1 != $("#hidden_script").val() &&
+//     ($(".mobile_country_code")
+//         .intlTelInput({
+//             initialCountry: "IN",
+//             autoPlaceholder: "polite",
+//             separateDialCode: !0
+//         })
+//         .on("countrychange", function (e, t) { })
+//         .on("blur", function (e, t) {
+//             console.log($(this).val())
+//             $("#mobile_country_code").val("+" + $(".mobile_country_code").intlTelInput("getSelectedCountryData").dialCode);
+//         })
+//         .on("focus", function (e, t) {
+//             console.log($(this).val())
+//             $("#mobile_country_code").val("+" + $(".mobile_country_code").intlTelInput("getSelectedCountryData").dialCode);
+//         })
+//     );
+new WOW().init();
+// const button = document.getElementById('pdf-download');
+// if (button) {
+// button.click();
+// const dataInfoValue = button.getAttribute('data-info');
+//     var pdfValue = dataInfoValue;
+// } else {
+// console.error('Button element not found');
+// }
+// $(document).ready(function () {
+//     $("#crsDetailForm")
+//         .bootstrapValidator({
+//             excluded: [":disabled"],
+//             fields: {
+//                 name: {
+//                     validators: {
+//                         notEmpty: {
+//                             message: "Please enter your name"
+//                         },
+//                         regexp: {
+//                             regexp: /^[a-zA-Z ]*$/,
+//                             message: "Please enter valid name"
+//                         }
+//                     }
+//                 },
+//                 email: {
+//                     validators: {
+//                         notEmpty: {
+//                             message: "Please enter your email"
+//                         },
+//                         emailAddress: {
+//                             message: "Please enter valid email"
+//                         }
+//                     }
+//                 },
+//                 mobile_number: {
+//                     validators: {
+//                         notEmpty: {
+//                             message: "Please enter your mobile number"
+//                         },
+//                         regexp: {
+//                             regexp: /^[1-9][0-9]{6,15}$/,
+//                             message: "Please enter valid mobile number"
+//                         }
+//                     }
+//                 },
+//             },
+//         })
+//         .on("success.form.bv", function (e) {
+//             e.preventDefault();
+//                 $.ajax({
+//                     url: "https://www.wscubetech.com/blog/single.php?action=book_free_class_enroll",
+//                     method: "POST",
+//                     data: $(".crsDetailForm").serialize(),
+//                         beforeSend: function () {
+//                             $(".submit_loader_popup").html('<i class="fa fa-spinner fa-spin"></i> Loading...'), $(".submit_loader_popup").attr("disabled", !0);
+//                         },
+//                     success: function (response) {
+//                         $(".submit_loader_popup").html("SUBMIT NOW"),
+//                             $(".submit_loader_popup").attr("disabled", !1),
+//                             $(".success_message_details").html('<div class="text-success mb-3" style="width:100%">Thanks for enquiry with us we will contact as soon as possible. </div>');
+                            
+//                             if (!pdfValue !== '') {
+//                             var s = document.createElement("a");
+//                             (s.href = pdfValue), (s.download = pdfValue), s.click(), s.remove();
+//                         }
+//                         $(".crsDetailForm").bootstrapValidator("resetForm", !0);
+//                         setTimeout(function () {
+//                             $('#modalLead').modal('hide');
+//                             $(".success_message_details").html('');
+//                         }, 1e3);
+//                     },
+//                     complete: function (e) {
+//                         $(".submit_loader_popup").html("SUBMIT NOW"), $(".submit_loader_popup").attr("disabled", !1);
+//                     },
+//                 });
+//         });
+// })
+})(jQuery);
